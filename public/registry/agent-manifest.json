@@ -1,0 +1,79 @@
+{
+  "brand": "VeriCarbon Certificate Registry",
+  "networks": [
+    {
+      "name": "vericarbon_registry",
+      "front_man": "vericarbon_registrar",
+      "hocon": "./vericarbon_registry.network.json",
+      "description": "Verify low-carbon steel batch certificates, inspect VALID or REVOKED audit statuses, and review Scope 1 verified carbon intensity.",
+      "tags": [
+        "agentified-website",
+        "carbon-registry",
+        "audit-authority"
+      ],
+      "sample_queries": [
+        "Which batch certificates are currently listed in the VeriCarbon registry, and are any revoked?",
+        "Verify certificate VC-2026-415 and explain its exact audit status.",
+        "Show certificate VC-2026-204 in the lookup panel on this page.",
+        "Can you issue a new carbon certificate or reinstate a revoked batch?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Independent read-only audit registry; no outbound peer network calls."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "vericarbon_registry",
+    "front_man": "vericarbon_registrar",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0f766e"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "vericarbon_registry",
+        "front_man": "vericarbon_registrar",
+        "aliases": [
+          "vericarbon_registry",
+          "vericarbon_registrar"
+        ],
+        "url": "vericarbon_registry"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_registry_overview",
+      "verify_certificate",
+      "show_certificate_on_page"
+    ]
+  }
+}

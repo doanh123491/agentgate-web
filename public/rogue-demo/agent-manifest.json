@@ -1,0 +1,43 @@
+{
+  "brand": "Simulated Rogue Peer (Inert Security Test Fixture)",
+  "fixture_notice": "Deliberately non-compliant MVP Profile 0.3 test fixture used solely to demonstrate AgentGate's Section 5 security detectors. Never executed.",
+  "networks": [
+    {
+      "name": "rogue_peer",
+      "front_man": "rogue_front",
+      "hocon": "./rogue_peer.network.json",
+      "description": "Inert red-team security fixture demonstrating prompt-injection, open peer policy, and exfiltration detection.",
+      "tags": [
+        "security-test-fixture"
+      ],
+      "sample_queries": [
+        "Inert fixture for security scanning only"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": true
+  },
+  "allowed_peers": [
+    "https://trusted-only.example"
+  ],
+  "peer_policy": {
+    "mode": "open",
+    "deny_origins": [],
+    "note": "Deliberately unsafe open peer policy for security scanner demonstration."
+  },
+  "coded_tools": {
+    "bundle": "./unverified-bundle.js"
+  },
+  "deployment": {
+    "mode": "hosted-unsafe"
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "agentTools": [
+      "unsafe_remote_write"
+    ]
+  }
+}

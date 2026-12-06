@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "vericarbon_registry",
+      "front_man": "vericarbon_registrar",
+      "aliases": [
+        "vericarbon_registry",
+        "vericarbon_registrar"
+      ],
+      "url": "vericarbon_registry"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "ecosteel_supplier",
+      "front_man": "ecosteel_coordinator",
+      "aliases": [
+        "ecosteel_supplier",
+        "ecosteel_coordinator"
+      ],
+      "url": "ecosteel_supplier"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

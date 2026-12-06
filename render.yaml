@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: agentgate-web
+    runtime: node
+    plan: free
+    buildCommand: ""
+    startCommand: node server.mjs
+    healthCheckPath: /health
+    envVars:
+      - key: ALLOW_SELF_ORIGIN
+        value: https://agentgate-web.onrender.com

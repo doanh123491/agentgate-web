@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EcoSteel Verified Supplier Hub — Open Agentic Web Peer</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="./js/app.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand-lockup">
+        <span class="brand-mark" aria-hidden="true">ES</span>
+        <div>
+          <p class="brand-title">EcoSteel Verified Supplier Hub</p>
+          <p class="brand-sub">B2B Low-Carbon Structural &amp; Coil Steel · Interlinked MVP Profile 0.3 Peer</p>
+        </div>
+      </div>
+      <nav class="ecosystem-nav" aria-label="Ecosystem Navigation">
+        <a href="/">AgentGate Inspector</a>
+        <a href="/supplier/" class="active" aria-current="page">EcoSteel Supplier Hub</a>
+        <a href="/registry/">VeriCarbon Registry</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-grid">
+    <section class="hero-card">
+      <div class="hero-badges">
+        <span class="pill pill-emerald">Network: ecosteel_supplier</span>
+        <span class="pill pill-cyan">Linked Peer: VeriCarbon Registry</span>
+        <span class="pill pill-slate">Bridge Read: get_supplier_catalog</span>
+      </div>
+      <h1>Low-Carbon Steel Procurement &amp; Cross-Site Audit</h1>
+      <p class="lead">
+        Compare 5 ex-mill low-carbon steel grades, assemble a bulk quote cart, and reserve a 14-day price lock.
+        Every batch cites a VeriCarbon certificate ID that buyers — or the browser assistant — can independently verify
+        against <a href="/registry/">VeriCarbon Independent Certificate Registry</a>.
+      </p>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h2>Verified Low-Carbon Steel Catalog</h2>
+        <span class="muted">Ex-mill pricing (USD / metric ton) · Min 10 t · Max 500 t per SKU</span>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>SKU</th>
+              <th>Product &amp; Grade</th>
+              <th>Price / Ton</th>
+              <th>Lead Time</th>
+              <th>Declared CO2</th>
+              <th>VeriCarbon Cert</th>
+              <th>Quick Add</th>
+            </tr>
+          </thead>
+          <tbody id="catalog-body"></tbody>
+        </table>
+      </div>
+      <p class="footnote">
+        Tip: Notice batch <code>VC-2026-415</code> on <code>ES-BF-500</code>? Verify it at
+        <a href="/registry/">VeriCarbon Registry</a> or audit this peer live in
+        <a href="/?audit=./supplier/ecosteel_supplier">AgentGate Inspector</a>.
+      </p>
+    </section>
+
+    <section class="panel-grid">
+      <div class="card">
+        <div class="card-header">
+          <h2>Active Quote Cart <span id="cart-version" class="pill pill-slate">v0</span></h2>
+          <button id="clear-cart-btn" type="button" class="btn-secondary btn-sm">Clear Cart</button>
+        </div>
+        <ul id="cart-list" class="cart-list"></ul>
+        <div class="kpi-strip">
+          <div class="kpi">
+            <span class="kpi-label">Total Volume</span>
+            <strong id="cart-tons">0 t</strong>
+          </div>
+          <div class="kpi">
+            <span class="kpi-label">Estimated Total</span>
+            <strong id="cart-total">$0.00</strong>
+          </div>
+          <div class="kpi">
+            <span class="kpi-label">Weighted CO2</span>
+            <strong id="cart-co2">0 kg CO2/t</strong>
+          </div>
+        </div>
+        <div id="reservation-receipt" class="receipt-banner" hidden>
+          <p class="receipt-title">Quote Reserved · Ref <strong id="receipt-code"></strong></p>
+          <p id="receipt-summary" class="receipt-sub"></p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>Reserve 14-Day Price Quote</h2>
+          <span class="muted">$0.00 due today · Irreversible reservation</span>
+        </div>
+        <form id="quote-form" class="quote-form" novalidate>
+          <div class="field">
+            <label for="company-name">Buyer Organization</label>
+            <input id="company-name" name="companyName" type="text" maxlength="80" placeholder="e.g. NorthSea Wind Manufacturing" required>
+          </div>
+          <div class="field">
+            <label for="destination-port">Destination Port / Hub</label>
+            <input id="destination-port" name="destinationPort" type="text" maxlength="80" placeholder="e.g. Port of Rotterdam" required>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="incoterm">Incoterm</label>
+              <select id="incoterm" name="incoterm">
+                <option value="FOB">FOB</option>
+                <option value="CIF">CIF</option>
+                <option value="DDP">DDP</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="delivery-quarter">Delivery Quarter</label>
+              <select id="delivery-quarter" name="deliveryQuarter">
+                <option value="2027-Q1">2027-Q1</option>
+                <option value="2027-Q2">2027-Q2</option>
+                <option value="2027-Q3">2027-Q3</option>
+                <option value="2027-Q4">2027-Q4</option>
+              </select>
+            </div>
+          </div>
+          <p id="quote-error" class="error-banner" role="alert" hidden></p>
+          <button type="submit" class="btn-primary">Reserve 14-Day Quote</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="assistant" class="assistant card" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask EcoSteel Verified Supplier Hub</h2>
+      <p>Compare low-carbon steel grades, update your quote cart, reserve a 14-day quote, or ask VeriCarbon Certificate Registry to verify any batch certificate ID.</p>
+      <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <span>EcoSteel Verified Supplier Hub · Open Agentic Web MVP Profile 0.3 Peer · Public Manifest: <a href="./agent-manifest.json">agent-manifest.json</a></span>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VeriCarbon Independent Certificate Registry — Open Agentic Web Peer</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="./js/app.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand-lockup">
+        <span class="brand-mark" aria-hidden="true">VC</span>
+        <div>
+          <p class="brand-title">VeriCarbon Independent Certificate Registry</p>
+          <p class="brand-sub">ISO 14064-3 &amp; EU CBAM Batch Emissions Audit Ledger · MVP Profile 0.3 Peer</p>
+        </div>
+      </div>
+      <nav class="ecosystem-nav" aria-label="Ecosystem Navigation">
+        <a href="/">AgentGate Inspector</a>
+        <a href="/supplier/">EcoSteel Supplier Hub</a>
+        <a href="/registry/" class="active" aria-current="page">VeriCarbon Registry</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-grid">
+    <section class="hero-card">
+      <div class="hero-badges">
+        <span class="pill pill-teal">Network: vericarbon_registry</span>
+        <span class="pill pill-slate">Policy: Closed (Leaf Authority)</span>
+        <span class="pill pill-emerald">Public Bridge Reads: verify_certificate</span>
+      </div>
+      <h1>Independent Low-Carbon Batch Verification</h1>
+      <p class="lead">
+        Inspect audited Scope 1 embodied emissions certificates before signing industrial procurement quotes.
+        Peer agent networks can verify any certificate ID directly via VeriCarbon's MVP 0.3 action bridge.
+      </p>
+    </section>
+
+    <section class="panel-grid">
+      <div class="card">
+        <div class="card-header">
+          <h2>Instant Certificate Verification</h2>
+          <span class="muted">Zero-key public lookup</span>
+        </div>
+        <form id="lookup-form" class="lookup-form" novalidate>
+          <label for="cert-input">Certificate ID</label>
+          <div class="input-row">
+            <input id="cert-input" name="certificateId" type="text" value="VC-2026-415" maxlength="40" placeholder="e.g. VC-2026-415" required>
+            <button type="submit" class="btn-primary">Verify ID</button>
+          </div>
+          <p id="lookup-error" class="error-banner" role="alert" hidden></p>
+        </form>
+
+        <div id="detail-card" class="detail-card">
+          <div class="detail-top">
+            <div>
+              <span class="detail-label">Certificate</span>
+              <h3 id="detail-id">VC-2026-415</h3>
+            </div>
+            <span id="detail-status" class="badge badge-fail">REVOKED</span>
+          </div>
+          <p id="detail-revocation" class="revocation-banner" role="status"></p>
+          <dl class="detail-dl">
+            <div><dt>Product SKU</dt><dd id="detail-sku">—</dd></div>
+            <div><dt>Verified Facility</dt><dd id="detail-facility">—</dd></div>
+            <div><dt>Audited Intensity</dt><dd id="detail-co2">—</dd></div>
+            <div><dt>Batch Volume</dt><dd id="detail-tons">—</dd></div>
+            <div><dt>Accredited Auditor</dt><dd id="detail-auditor">—</dd></div>
+            <div><dt>Validity Window</dt><dd id="detail-dates">—</dd></div>
+          </dl>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>Published Batch Ledger (2026)</h2>
+          <span class="muted">5 audited batches · 4 VALID · 1 REVOKED</span>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Certificate ID</th>
+                <th>Status</th>
+                <th>SKU</th>
+                <th>Audited CO2</th>
+                <th>Auditor</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="cert-table-body"></tbody>
+          </table>
+        </div>
+        <p class="footnote">
+          Public read-only ledger. Run <a href="/?audit=./registry/vericarbon_registry">AgentGate Conformance Audit</a>
+          on this peer or cross-check supplier quotes at <a href="/supplier/">EcoSteel Supplier Hub</a>.
+        </p>
+      </div>
+    </section>
+
+    <section id="assistant" class="assistant card" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask VeriCarbon Independent Certificate Registry</h2>
+      <p>Verify any published carbon certificate ID, list valid and revoked batches, or highlight a certificate audit record on this page.</p>
+      <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <span>VeriCarbon Independent Certificate Registry · Open Agentic Web MVP Profile 0.3 Peer · Public Manifest: <a href="./agent-manifest.json">agent-manifest.json</a></span>
+    </div>
+  </footer>
+</body>
+</html>

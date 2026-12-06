@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "agentgate_inspector"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

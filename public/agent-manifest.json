@@ -1,0 +1,84 @@
+{
+  "brand": "AgentGate Trust Inspector",
+  "networks": [
+    {
+      "name": "agentgate_inspector",
+      "front_man": "agentgate_auditor",
+      "hocon": "./agentgate_inspector.network.json",
+      "description": "Audit Open Agentic Web networks against 18 MVP Profile 0.3 & Section 5 security checks, pin SHA-256 peer fingerprints, and query interlinked EcoSteel and VeriCarbon peers.",
+      "tags": [
+        "agentified-website",
+        "conformance-inspector",
+        "security-auditor",
+        "enabling-technology"
+      ],
+      "sample_queries": [
+        "Audit the simulated rogue peer preset and list every Section 5 security violation it triggers.",
+        "Audit the EcoSteel Supplier Hub preset and explain its trust score and SHA-256 fingerprint.",
+        "Pin the currently audited trusted peer's SHA-256 fingerprint into my local trust registry.",
+        "Ask EcoSteel Supplier Hub for its lowest-carbon steel grade and verify its certificate with VeriCarbon Certificate Registry.",
+        "Can you modify a remote website's manifest or execute its untrusted coded tools?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://agentgate-web.onrender.com"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only the EcoSteel Supplier Hub and VeriCarbon Certificate Registry peers in allowed_peers, after the visitor agrees."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "agentgate_inspector",
+    "front_man": "agentgate_auditor",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0e7490"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "agentgate_inspector",
+        "front_man": "agentgate_auditor",
+        "aliases": [
+          "agentgate_inspector",
+          "agentgate_auditor"
+        ],
+        "url": "agentgate_inspector"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_inspector_state",
+      "audit_agent_site",
+      "pin_trusted_peer",
+      "revoke_trusted_peer"
+    ]
+  }
+}

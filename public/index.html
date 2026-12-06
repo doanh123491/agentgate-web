@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AgentGate — Open Agentic Web Trust, Conformance &amp; Security Inspector</title>
+  <meta name="description" content="Zero-key MVP Profile 0.3 conformance auditor, Section 5 prompt-injection &amp; exfiltration scanner, SHA-256 peer fingerprint pinning, and live 3-site Open Agentic Web ecosystem.">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="./js/app.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand-lockup">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2L4 5.5V11.5C4 16.8 7.4 21.4 12 23C16.6 21.4 20 16.8 20 11.5V5.5L12 2Z" stroke="currentColor" stroke-width="2"/>
+            <path d="M9 12.2L11.1 14.3L15.5 9.8" stroke="#6ee7b7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <p class="brand-title">AgentGate</p>
+          <p class="brand-sub">Open Agentic Web Trust, Conformance &amp; Security Inspector · MVP Profile 0.3</p>
+        </div>
+      </div>
+      <nav class="ecosystem-nav" aria-label="Ecosystem Navigation">
+        <a href="/" class="active" aria-current="page">AgentGate Inspector</a>
+        <a href="/supplier/">EcoSteel Supplier Hub</a>
+        <a href="/registry/">VeriCarbon Registry</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-grid">
+    <section class="hero-card">
+      <div class="hero-top">
+        <div class="hero-badges">
+          <span class="pill pill-cyan">MVP Profile 0.3 Auditor</span>
+          <span class="pill pill-emerald">18 Conformance &amp; §5 Security Checks</span>
+          <span class="pill pill-amber">Zero-Key Instant Analysis + BYOK Multi-Agent Runtime</span>
+        </div>
+        <h1>Inspect, Verify &amp; Pin Any Open Agentic Web Network</h1>
+        <p class="lead">
+          Audit published <code>agent-manifest.json</code>, portable network graphs, CORS headers, action bridges,
+          and Section 5 trust boundaries before your browser loads an untrusted peer. Pin canonical SHA-256 artifact
+          fingerprints to detect silent instruction rug-pulls across the interconnected ecosystem.
+        </p>
+      </div>
+
+      <form id="audit-form" class="audit-form" novalidate>
+        <label for="audit-url-input" class="sr-only">Open Agentic Web Network URL</label>
+        <div class="audit-bar">
+          <input id="audit-url-input" name="target" type="text" maxlength="500" placeholder="Enter any Open Agentic Web network URL (e.g. https://site.example/my_network)" value="./agentgate_inspector" required>
+          <button type="submit" class="btn-primary">Run 18-Point Audit</button>
+        </div>
+      </form>
+
+      <div class="preset-section">
+        <span class="preset-heading">Live 1-Click Presets (3 Interlinked Compliant Sites + 1 Simulated Rogue Peer)</span>
+        <div id="preset-grid" class="preset-grid"></div>
+      </div>
+
+      <p id="audit-feedback" class="feedback-banner" role="status" hidden></p>
+    </section>
+
+    <section class="summary-grid" aria-label="Audit Summary">
+      <div class="card score-card">
+        <div class="score-ring">
+          <span id="score-value" class="score-number">—</span>
+          <span class="score-denom">/ 100</span>
+        </div>
+        <div class="score-meta">
+          <span id="verdict-badge" class="verdict-badge verdict-trusted">AWAITING AUDIT</span>
+          <p id="meta-counts" class="counts-line">—</p>
+          <span id="pin-status-badge" class="badge badge-neutral">UNPINNED PEER</span>
+        </div>
+      </div>
+
+      <div class="card metadata-card">
+        <div class="card-header">
+          <h2>Target Artifact &amp; Integrity Fingerprint</h2>
+          <div class="action-buttons">
+            <button id="btn-pin-current" type="button" class="btn-emerald btn-sm">Pin SHA-256 Fingerprint</button>
+            <button id="btn-simulate-tamper" type="button" class="btn-amber btn-sm">Simulate Tamper Drift</button>
+            <button id="btn-export-json" type="button" class="btn-secondary btn-sm">Download Attestation JSON</button>
+            <button id="btn-copy-md" type="button" class="btn-secondary btn-sm">Copy Markdown Report</button>
+          </div>
+        </div>
+        <p id="tamper-alert-banner" class="tamper-banner" role="alert" hidden></p>
+        <dl class="meta-dl">
+          <div><dt>Published Brand</dt><dd id="meta-brand">—</dd></div>
+          <div><dt>Front Agent</dt><dd id="meta-front" class="mono">—</dd></div>
+          <div><dt>Peer Policy Mode</dt><dd id="meta-policy" class="mono">—</dd></div>
+          <div><dt>Fetch Transport</dt><dd id="meta-transport" class="mono">—</dd></div>
+          <div class="span-2"><dt>Network URL</dt><dd id="meta-url" class="mono break-all">—</dd></div>
+          <div class="span-2"><dt>Canonical SHA-256 Fingerprint</dt><dd id="meta-fingerprint" class="mono break-all">—</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="card topology-card" aria-labelledby="topology-heading">
+      <div class="card-header">
+        <div>
+          <h2 id="topology-heading">Live Agent &amp; Trust Topology Graph</h2>
+          <p class="muted">Front agent → internal specialists → page-local <code>website_*</code> actions → external peer networks &amp; policy status</p>
+        </div>
+        <div class="legend">
+          <span class="legend-item"><i class="dot dot-front"></i>Front Agent</span>
+          <span class="legend-item"><i class="dot dot-spec"></i>Specialist</span>
+          <span class="legend-item"><i class="dot dot-action"></i>Local Action</span>
+          <span class="legend-item"><i class="dot dot-peer"></i>Authorized Peer</span>
+          <span class="legend-item"><i class="dot dot-danger"></i>Policy Violation</span>
+        </div>
+      </div>
+      <div id="topology-canvas" class="topology-canvas"></div>
+    </section>
+
+    <section class="checks-and-pins-grid">
+      <div class="card checks-card">
+        <div class="card-header">
+          <h2>18 MVP Profile 0.3 &amp; Section 5 Security Checks</h2>
+          <div class="filter-bar" role="group" aria-label="Filter checks">
+            <button id="filter-all" type="button" class="filter-btn" data-active="true">All (18)</button>
+            <button id="filter-fail" type="button" class="filter-btn" data-active="false">Fail</button>
+            <button id="filter-warn" type="button" class="filter-btn" data-active="false">Warn</button>
+            <button id="filter-pass" type="button" class="filter-btn" data-active="false">Pass</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Result</th>
+                <th>Check &amp; Spec Reference</th>
+                <th>Evidence &amp; Remediation</th>
+              </tr>
+            </thead>
+            <tbody id="checks-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <aside class="card pins-card">
+        <div class="card-header">
+          <h2>Pinned Trust Registry <span id="registry-version" class="pill pill-slate">v0</span></h2>
+        </div>
+        <p class="muted">
+          Pinning stores an audited peer's canonical SHA-256 digest in this origin's browser storage (Spec §7 caller pinning).
+          Re-auditing any pinned peer catches silent instruction or manifest tampering immediately.
+        </p>
+        <ul id="pinned-list" class="pinned-list"></ul>
+        <div class="ecosystem-box">
+          <h3>Interlinked Live Ecosystem</h3>
+          <ul>
+            <li><a href="/supplier/">EcoSteel Verified Supplier Hub</a> — 5 low-carbon steel SKUs, versioned quote cart, linked to VeriCarbon Registry.</li>
+            <li><a href="/registry/">VeriCarbon Independent Certificate Registry</a> — ISO 14064-3 batch ledger catching revoked certificate <code>VC-2026-415</code>.</li>
+            <li><a href="/rogue-demo/agent-manifest.json">Simulated Rogue Peer Fixture</a> — Inert non-compliant artifact bundle for red-team verification.</li>
+          </ul>
+        </div>
+      </aside>
+    </section>
+
+    <section id="assistant" class="assistant card" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask AgentGate Trust &amp; Conformance Inspector</h2>
+      <p>Audit any Open Agentic Web site, get Section 5 remediation playbooks from our Security Policy Analyst, pin or revoke SHA-256 peer fingerprints, or query our live EcoSteel and VeriCarbon peers.</p>
+      <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>AgentGate · Worldwide Agentic Web MVP Profile 0.3 Enabling Technology &amp; Interlinked Ecosystem</span>
+      <span>
+        <a href="./agent-manifest.json">agent-manifest.json</a> ·
+        <a href="./agentgate_inspector.network.json">network.json</a> ·
+        <a href="./.well-known/nsdeploy.json">.well-known/nsdeploy.json</a> ·
+        <a href="/health">/health</a>
+      </span>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,83 @@
+{
+  "brand": "EcoSteel Supplier Hub",
+  "networks": [
+    {
+      "name": "ecosteel_supplier",
+      "front_man": "ecosteel_coordinator",
+      "hocon": "./ecosteel_supplier.network.json",
+      "description": "Browse EcoSteel's low-carbon steel catalog, build a quote cart, reserve a 14-day price quote, and independently verify batch carbon certificates.",
+      "tags": [
+        "agentified-website",
+        "b2b-supplier",
+        "low-carbon-steel"
+      ],
+      "sample_queries": [
+        "Which low-carbon steel SKUs have declared emissions under 350 kg CO2/t and what do they cost per ton?",
+        "Add 100 tons of ES-H2-420 and 50 tons of ES-HYD-500B to my quote cart.",
+        "Before I order ES-BF-500, verify its carbon certificate VC-2026-415 with VeriCarbon Certificate Registry.",
+        "Reserve my current cart for NorthSea Wind Manufacturing, CIF Rotterdam, delivery in 2027-Q2.",
+        "Can you process an online wire transfer or issue customs clearance paperwork here?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://agentgate-web.onrender.com"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only the VeriCarbon Certificate Registry peer in allowed_peers, after the visitor agrees."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "ecosteel_supplier",
+    "front_man": "ecosteel_coordinator",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#047857"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "ecosteel_supplier",
+        "front_man": "ecosteel_coordinator",
+        "aliases": [
+          "ecosteel_supplier",
+          "ecosteel_coordinator"
+        ],
+        "url": "ecosteel_supplier"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_supplier_catalog",
+      "add_to_quote_cart",
+      "set_quote_quantities",
+      "reserve_quote"
+    ]
+  }
+}
