@@ -1,8 +1,28 @@
 # AgentGate — Open Agentic Web Trust, Conformance & Security Inspector
 
+**Live Production Deployment:** https://agentgate-web-n9mk.onrender.com/  
+**Interlinked Peer Sites:** [EcoSteel Verified Supplier Hub](https://agentgate-web-n9mk.onrender.com/supplier/) · [VeriCarbon Audit Registry](https://agentgate-web-n9mk.onrender.com/registry/)  
+**Health & Profile Endpoint:** https://agentgate-web-n9mk.onrender.com/health
+
 **AgentGate** is a zero-dependency Node.js enabling-technology platform and live interconnected three-site ecosystem conforming to the **Worldwide Agentic Web Minimum Viable Specification (MVP Profile 0.3, 18 November 2026)**.
 
 It solves the core security and interoperability challenge outlined in **Spec Section 5 (Cross-Cutting Security & Privacy)** and **Section 7 (Versioning Integrity & Caller Pinning)**: letting developers, operators, and visitors inspect any published Open Agentic Web site, detect prompt-injection or credential-exfiltration payloads, verify CORS/bridge/manifest compliance, visualize agent topology, and pin canonical SHA-256 artifact fingerprints to catch silent instruction rug-pulls — **instantly, with zero API key required**, while also embedding the full unmodified browser agent runtime for BYOK multi-agent interaction.
+
+---
+
+## Live Production Screenshots
+
+| 1. Live 18-Point Audit (`100/100 TRUSTED`) | 2. Rogue Peer Blocked (`0/100 HIGH RISK`) |
+| --- | --- |
+| ![AgentGate Trusted Audit](docs/screenshots/01-agentgate-trusted-topology.png) | ![AgentGate Rogue Peer Blocked](docs/screenshots/02-agentgate-rogue-blocked.png) |
+
+| 3. Section 5 Security & Prompt-Injection Detection | 4. VeriCarbon Independent Registry (`VC-2026-415 REVOKED`) |
+| --- | --- |
+| ![Section 5 Violations](docs/screenshots/03-agentgate-section5-violations.png) | ![VeriCarbon Revoked Ledger](docs/screenshots/06-vericarbon-revoked-ledger.png) |
+
+| 5. EcoSteel Verified Supplier Catalog | 6. EcoSteel Quote Cart & Embedded MVP 0.3 Assistant |
+| --- | --- |
+| ![EcoSteel Catalog](docs/screenshots/04-ecosteel-supplier-catalog.png) | ![EcoSteel Assistant](docs/screenshots/05-ecosteel-assistant-cart.png) |
 
 ---
 
