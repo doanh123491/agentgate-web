@@ -25,7 +25,7 @@
     },
 
     "link_labels": {
-        "https://agentgate-web.onrender.com/registry/vericarbon_registry": "VeriCarbon Certificate Registry"
+        "https://agentgate-web-n9mk.onrender.com/registry/vericarbon_registry": "VeriCarbon Certificate Registry"
     },
 
     "commondefs": {
@@ -93,7 +93,7 @@ How to work:
 {cruse_rules}
 """,
             "tools": [
-                "https://agentgate-web.onrender.com/registry/vericarbon_registry"
+                "https://agentgate-web-n9mk.onrender.com/registry/vericarbon_registry"
             ]
         }
     ]

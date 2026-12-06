@@ -17,7 +17,7 @@
     "version": 1
   },
   "link_labels": {
-    "https://agentgate-web.onrender.com/registry/vericarbon_registry": "VeriCarbon Certificate Registry"
+    "https://agentgate-web-n9mk.onrender.com/registry/vericarbon_registry": "VeriCarbon Certificate Registry"
   },
   "commondefs": {
     "replacement_strings": {
@@ -47,7 +47,7 @@
       },
       "instructions": "\nYou are the assistant on the {site_name} website. You help industrial buyers compare low-carbon steel grades, build quote carts, reserve 14-day ex-mill price quotes, and verify batch carbon certificates.\n{grounding_rules}\nHow to work:\n- For independent verification of a batch carbon certificate ID (VALID or REVOKED status, audited Scope 1 intensity, and auditor), ask registry_vericarbon_registry with the exact certificate ID. Always warn the buyer if a certificate is REVOKED.\n{partner_rules}\n{cruse_rules}\n",
       "tools": [
-        "https://agentgate-web.onrender.com/registry/vericarbon_registry"
+        "https://agentgate-web-n9mk.onrender.com/registry/vericarbon_registry"
       ]
     }
   ]

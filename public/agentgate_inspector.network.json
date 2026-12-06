@@ -17,8 +17,8 @@
     "version": 1
   },
   "link_labels": {
-    "https://agentgate-web.onrender.com/supplier/ecosteel_supplier": "EcoSteel Supplier Hub",
-    "https://agentgate-web.onrender.com/registry/vericarbon_registry": "VeriCarbon Certificate Registry"
+    "https://agentgate-web-n9mk.onrender.com/supplier/ecosteel_supplier": "EcoSteel Supplier Hub",
+    "https://agentgate-web-n9mk.onrender.com/registry/vericarbon_registry": "VeriCarbon Certificate Registry"
   },
   "commondefs": {
     "replacement_strings": {
@@ -49,8 +49,8 @@
       "instructions": "\nYou are the assistant on the {site_name} website. You help developers and security teams audit Open Agentic Web sites for MVP Profile 0.3 conformance, detect Section 5 security risks, and manage local SHA-256 peer trust pins.\n{grounding_rules}\nHow to work:\n- For deep remediation playbooks explaining why specific MVP Profile 0.3 or Section 5 security checks failed and how publishers should fix them, delegate to security_policy_analyst with the failed check IDs and target summary.\n- For live low-carbon steel catalog prices, SKUs, and certificate references, ask supplier_ecosteel_supplier.\n- For independent carbon batch certificate VALID/REVOKED audit checks, ask registry_vericarbon_registry.\n{partner_rules}\n{cruse_rules}\n",
       "tools": [
         "security_policy_analyst",
-        "https://agentgate-web.onrender.com/supplier/ecosteel_supplier",
-        "https://agentgate-web.onrender.com/registry/vericarbon_registry"
+        "https://agentgate-web-n9mk.onrender.com/supplier/ecosteel_supplier",
+        "https://agentgate-web-n9mk.onrender.com/registry/vericarbon_registry"
       ]
     },
     {

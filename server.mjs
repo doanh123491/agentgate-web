@@ -73,7 +73,7 @@ export function isSandboxWorkerPath(urlPath) {
 export function createSafeInspectFetch(options = {}) {
   const baseFetch = options.fetchImpl || globalThis.fetch;
   const allowSelfOrigin = options.allowSelfOrigin || "";
-  const callerOrigin = options.callerOrigin || allowSelfOrigin || "https://agentgate-web.onrender.com";
+  const callerOrigin = options.callerOrigin || allowSelfOrigin || "https://agentgate-web-n9mk.onrender.com";
   const resolveDns = options.resolveDns;
 
   return async function safeFetch(rawUrl) {
@@ -208,7 +208,7 @@ export async function createAgentGateServer(config = {}) {
       return;
     }
 
-    const callerOrigin = req.headers.origin || allowSelfOrigin || "https://agentgate-web.onrender.com";
+    const callerOrigin = req.headers.origin || allowSelfOrigin || "https://agentgate-web-n9mk.onrender.com";
     const safeFetch = createSafeInspectFetch({
       allowSelfOrigin,
       callerOrigin,

@@ -27,7 +27,7 @@
     "byok_router": "https://api.otari.ai/api/v1"
   },
   "allowed_peers": [
-    "https://agentgate-web.onrender.com"
+    "https://agentgate-web-n9mk.onrender.com"
   ],
   "peer_policy": {
     "mode": "closed",

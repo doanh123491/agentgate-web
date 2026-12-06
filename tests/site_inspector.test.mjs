@@ -235,7 +235,7 @@ test("pin_trusted_peer and revoke_trusted_peer enforce confirmation, version che
   const pinTool = await getTool(loaded, declining, "pin_trusted_peer");
   const before = await readState(registry);
   const validPinArgs = {
-    networkUrl: "https://agentgate-web.onrender.com/supplier/ecosteel_supplier",
+    networkUrl: "https://agentgate-web-n9mk.onrender.com/supplier/ecosteel_supplier",
     label: "EcoSteel Supplier Hub",
     fingerprint: SAMPLE_FP,
     notes: "Verified 100/100",

@@ -79,7 +79,7 @@ export async function computeFingerprint(networkName, manifest, network) {
  * :param baseHref: Optional base URL for resolving relative paths.
  * :return: { ok: true, targetUrl, origin, folderUrl, networkName } or { ok: false, reason }.
  */
-export function parseNetworkUrl(rawUrl, baseHref = "https://agentgate-web.onrender.com/") {
+export function parseNetworkUrl(rawUrl, baseHref = "https://agentgate-web-n9mk.onrender.com/") {
   const trimmed = String(rawUrl || "").trim();
   if (!trimmed) {
     return { ok: false, reason: "Enter an Open Agentic Web network URL ending in /<network_name>." };

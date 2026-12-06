@@ -41,7 +41,7 @@ class InspectorPage {
     if (typeof document !== "undefined" && document.URL) {
       return document.URL;
     }
-    return "https://agentgate-web.onrender.com/";
+    return "https://agentgate-web-n9mk.onrender.com/";
   }
 
   loadStoredPins() {

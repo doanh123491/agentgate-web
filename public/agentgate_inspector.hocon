@@ -25,8 +25,8 @@
     },
 
     "link_labels": {
-        "https://agentgate-web.onrender.com/supplier/ecosteel_supplier": "EcoSteel Supplier Hub",
-        "https://agentgate-web.onrender.com/registry/vericarbon_registry": "VeriCarbon Certificate Registry"
+        "https://agentgate-web-n9mk.onrender.com/supplier/ecosteel_supplier": "EcoSteel Supplier Hub",
+        "https://agentgate-web-n9mk.onrender.com/registry/vericarbon_registry": "VeriCarbon Certificate Registry"
     },
 
     "commondefs": {
@@ -97,8 +97,8 @@ How to work:
 """,
             "tools": [
                 "security_policy_analyst",
-                "https://agentgate-web.onrender.com/supplier/ecosteel_supplier",
-                "https://agentgate-web.onrender.com/registry/vericarbon_registry"
+                "https://agentgate-web-n9mk.onrender.com/supplier/ecosteel_supplier",
+                "https://agentgate-web-n9mk.onrender.com/registry/vericarbon_registry"
             ]
         },
         {

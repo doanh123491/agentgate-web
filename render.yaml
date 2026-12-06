@@ -8,4 +8,4 @@ services:
     healthCheckPath: /health
     envVars:
       - key: ALLOW_SELF_ORIGIN
-        value: https://agentgate-web.onrender.com
+        value: https://agentgate-web-n9mk.onrender.com

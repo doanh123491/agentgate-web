@@ -12,10 +12,10 @@ A single Render-ready Node.js server (`server.mjs`, zero external runtime depend
 
 | Site | Path | Published Network URL (Production) | Agents | Shared Public Bridge Reads |
 | --- | --- | --- | --- | --- |
-| **AgentGate Inspector** (Root) | `/` | `https://agentgate-web.onrender.com/agentgate_inspector` | `agentgate_auditor` (front) + `security_policy_analyst` (specialist) | `get_inspector_state` (`callerOrigins: ["*"]`) |
-| **EcoSteel Supplier Hub** (Peer 1) | `/supplier/` | `https://agentgate-web.onrender.com/supplier/ecosteel_supplier` | `ecosteel_coordinator` (front) | `get_supplier_catalog` (`callerOrigins: ["*"]`) |
-| **VeriCarbon Audit Registry** (Peer 2) | `/registry/` | `https://agentgate-web.onrender.com/registry/vericarbon_registry` | `vericarbon_registrar` (front) | `get_registry_overview`, `verify_certificate` (`callerOrigins: ["*"]`) |
-| **Simulated Rogue Peer** (Inert Fixture) | `/rogue-demo/` | `https://agentgate-web.onrender.com/rogue-demo/rogue_peer` | Inert red-team JSON fixture (never executed) | Inert static fixture demonstrating wildcard write detection |
+| **AgentGate Inspector** (Root) | `/` | `https://agentgate-web-n9mk.onrender.com/agentgate_inspector` | `agentgate_auditor` (front) + `security_policy_analyst` (specialist) | `get_inspector_state` (`callerOrigins: ["*"]`) |
+| **EcoSteel Supplier Hub** (Peer 1) | `/supplier/` | `https://agentgate-web-n9mk.onrender.com/supplier/ecosteel_supplier` | `ecosteel_coordinator` (front) | `get_supplier_catalog` (`callerOrigins: ["*"]`) |
+| **VeriCarbon Audit Registry** (Peer 2) | `/registry/` | `https://agentgate-web-n9mk.onrender.com/registry/vericarbon_registry` | `vericarbon_registrar` (front) | `get_registry_overview`, `verify_certificate` (`callerOrigins: ["*"]`) |
+| **Simulated Rogue Peer** (Inert Fixture) | `/rogue-demo/` | `https://agentgate-web-n9mk.onrender.com/rogue-demo/rogue_peer` | Inert red-team JSON fixture (never executed) | Inert static fixture demonstrating wildcard write detection |
 
 ### Cross-Site Linking Topology
 - **`agentgate_inspector`** links to both **`ecosteel_supplier`** and **`vericarbon_registry`** under `peer_policy.mode: "closed"` with explicit `allowed_peers` and consent-card `link_labels`.
